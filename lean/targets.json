@@ -24,6 +24,30 @@
           "value": "三个单调方向刻画了论文中 Wallis 型 Gamma 比值近似的归一化误差如何随正实数自变量变化，补充了定理 2.1–2.3 给出的误差界。"
         }
       },
+      "review": {
+        "boundary_cases": "The open ray Set.Ioi 0 excludes zero and negative inputs. A comparison requires a strictly ordered pair, so equality of inputs is outside its premise.",
+        "correspondence": {
+          "conclusion": "The conjunction covers both pointwise reciprocal nonvanishing assertions and the strict increasing, decreasing and increasing directions for μ, θ and χ respectively.",
+          "correspondence": "Membership in Set.Ioi 0 is exactly 0 < x. StrictMonoOn and StrictAntiOn quantify over every strictly ordered pair in that set and produce the comparisons printed in the manuscript.",
+          "definitions": "The manuscript abbreviates the common natural logarithm as L(x). Its three formulas retain the source’s parentheses, powers, normalization constants and signs, with the same definitions in the frozen Lean file.",
+          "hypotheses": "The only domain condition is positivity of the real arguments. The formulas impose no integrality or auxiliary representation assumption.",
+          "reviewer": "site-review-OH1msLtdMgaiC2pL8FafpSGKOrJXU-H-cpxC5IPXJKE",
+          "scope": "The statement encompasses all three independently answerable directions in the one compound Section 4 question. The added explicit well-definedness follows from Eqs. (10) and (14) in the same paper.",
+          "source_statement": "Section 4, page 9, asks whether μ and χ strictly increase and θ strictly decreases for all x > 0. Section 5, page 10, restates the same question."
+        },
+        "dependencies": "The frozen target imports Mathlib for the real functions and order predicates. The paper’s Eqs. (10) and (14) justify the reciprocal conditions, and the fixed upstream Result.result proves the entire conjunction.",
+        "domains": "Every argument ranges over the positive real ray. For a comparison, x and y are real with 0 < x < y.",
+        "evidence": {
+          "audit_sha256": "de78b6edc7560669d2b6fed6e3b1dd4a0c527cf6ee44ecd651ed82bc9587fb20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fbe44a205595606173a176eb2a6ce4c72fcf74ced926b9a5fc690e2264fe3741"
+        },
+        "nonvacuity": "A pointwise premise holds at x = 1 and the ordered-pair premise holds at x = 1, y = 2, so each group of obligations has admissible inputs.",
+        "preparer": "site-publication-d03e647077db72b67617e82fac073d5862d6ecaf",
+        "reviewer": "site-review-OH1msLtdMgaiC2pL8FafpSGKOrJXU-H-cpxC5IPXJKE",
+        "source_sha256": "51b548a3575fdd0531df9264613e873053d636fccce9f3f47610fca163f0805d",
+        "target_digest": "e485ab88168203712820993d857a3cf96399b7817261f1ad58ff21569b8ad67a"
+      },
       "source": {
         "authors": [
           "Mansour Mahmoud",
@@ -35,7 +59,7 @@
         "revision": "d03e647077db72b67617e82fac073d5862d6ecaf",
         "sha256": "51b548a3575fdd0531df9264613e873053d636fccce9f3f47610fca163f0805d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e485ab88168203712820993d857a3cf96399b7817261f1ad58ff21569b8ad67a"
     }
   }
