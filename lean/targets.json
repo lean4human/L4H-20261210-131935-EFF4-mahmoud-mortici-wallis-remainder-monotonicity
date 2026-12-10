@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131935-EFF4-mahmoud-mortici-wallis-remainder-monotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive real number $x$, let $\\Gamma$ denote Euler’s Gamma function and set\n\n$$L(x)=\\ln\\!\\left(\\frac{\\sqrt{x}\\,\\Gamma(x+\\tfrac12)}{\\Gamma(x+1)}\\right).$$\n\nDefine the three normalized remainders by\n\n$$\n\\begin{aligned}\n\\mu(x)&=-x^2-\\left(\\frac{3}{x}L(x)^{-1}+24\\right)^{-1},\\\\\n\\theta(x)&=\\frac{23040x^5}{31}\\left(\\frac{3x}{24x^2+1}+L(x)\\right),\\\\\n\\chi(x)&=\\frac{358400x^7}{257}\\left(\\frac{120x^2+31}{96x(10x^2+3)}+L(x)\\right).\n\\end{aligned}\n$$\n\nAre $\\mu$ and $\\chi$ strictly increasing and $\\theta$ strictly decreasing on $(0,\\infty)$? For every pair $0<x<y$, do we have\n\n$$\\mu(x)<\\mu(y),\\qquad \\theta(x)>\\theta(y),\\qquad \\chi(x)<\\chi(y)?$$\n\nThe reciprocals in $\\mu$ require $L(x)\\ne 0$ and $\\frac{3}{x}L(x)^{-1}+24\\ne 0$ at every $x>0$. The Lean target includes both nonvanishing conditions as conclusions.",
+          "title": "Strict monotonicity of the Wallis gamma-ratio remainders (Mahmoud–Mortici §4)",
+          "value": "The three signs of monotonicity describe how the normalized errors of the paper’s Wallis-type Gamma-ratio approximations vary across the positive real axis, strengthening the bounds on these errors in Theorems 2.1–2.3."
+        },
+        "zh": {
+          "statement": "设 $x$ 为正实数，$\\Gamma$ 为欧拉 Gamma 函数。令\n\n$$L(x)=\\ln\\!\\left(\\frac{\\sqrt{x}\\,\\Gamma(x+\\tfrac12)}{\\Gamma(x+1)}\\right).$$\n\n定义三个归一化余项如下。\n\n$$\n\\begin{aligned}\n\\mu(x)&=-x^2-\\left(\\frac{3}{x}L(x)^{-1}+24\\right)^{-1},\\\\\n\\theta(x)&=\\frac{23040x^5}{31}\\left(\\frac{3x}{24x^2+1}+L(x)\\right),\\\\\n\\chi(x)&=\\frac{358400x^7}{257}\\left(\\frac{120x^2+31}{96x(10x^2+3)}+L(x)\\right).\n\\end{aligned}\n$$\n\n在 $(0,\\infty)$ 上，$\\mu$ 和 $\\chi$ 是否严格递增，而 $\\theta$ 是否严格递减？也就是说，任意一对 $0<x<y$ 是否都满足下列三个不等式？\n\n$$\\mu(x)<\\mu(y),\\qquad \\theta(x)>\\theta(y),\\qquad \\chi(x)<\\chi(y).$$\n\n$\\mu$ 中的两次取倒数要求对每个 $x>0$ 都有 $L(x)\\ne 0$ 和 $\\frac{3}{x}L(x)^{-1}+24\\ne 0$。Lean 目标把这两个非零条件也列为结论。",
+          "title": "Wallis 型 Gamma 比值余项的严格单调性（Mahmoud–Mortici 第 4 节）",
+          "value": "三个单调方向刻画了论文中 Wallis 型 Gamma 比值近似的归一化误差如何随正实数自变量变化，补充了定理 2.1–2.3 给出的误差界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mansour Mahmoud",
+          "Cristinel Mortici"
+        ],
+        "locator": "§4, “Open Question”, article p. 9 (PDF p. 9), the displayed definitions and the sentence “satisfy the property that μ(x) and χ(x) are strictly increasing, while θ(x) is strictly decreasing for all x > 0?”",
+        "path": "README.md",
+        "prior_credit": "TrureTuring gives a complete Lean proof at commit 1161e97e2525bf5f234321685d4420c8c52f30a4, in D5.S3.Analytic.WallisRemainder.Result.result. It establishes all three strict monotonicity assertions and both reciprocal nonvanishing conditions for positive real arguments.",
+        "revision": "d03e647077db72b67617e82fac073d5862d6ecaf",
+        "sha256": "51b548a3575fdd0531df9264613e873053d636fccce9f3f47610fca163f0805d"
+      },
+      "state": "preparing",
+      "target_digest": "e485ab88168203712820993d857a3cf96399b7817261f1ad58ff21569b8ad67a"
+    }
+  }
 }
