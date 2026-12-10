@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$L(x)=\\ln\\!\\left(\\frac{\\sqrt{x}\\,\\Gamma(x+\\tfrac12)}{\\Gamma(x+1)}\\right).$$",
+      "id": "wallis-log-ratio",
+      "lean_fragment": "noncomputable def wallisRemainderB (x : ℝ) : ℝ :=\n  Real.sqrt x * Real.Gamma (x + 1/2) / Real.Gamma (x + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reciprocals in $\\mu$ require $L(x)\\ne 0$",
+      "id": "mu-log-nonzero",
+      "lean_fragment": "(∀ x : ℝ, 0 < x → Real.log (wallisRemainderB x) ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\frac{3}{x}L(x)^{-1}+24\\ne 0$ at every $x>0$",
+      "id": "mu-bracket-nonzero",
+      "lean_fragment": "(3 / x) * (Real.log (wallisRemainderB x))⁻¹ + 24 ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mu(x)<\\mu(y)",
+      "id": "mu-increasing",
+      "lean_fragment": "StrictMonoOn wallisRemainderMu (Set.Ioi 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\theta(x)>\\theta(y)",
+      "id": "theta-decreasing",
+      "lean_fragment": "StrictAntiOn wallisRemainderTheta (Set.Ioi 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\chi(x)<\\chi(y)",
+      "id": "chi-increasing",
+      "lean_fragment": "StrictMonoOn wallisRemainderChi (Set.Ioi 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d03e647077db72b67617e82fac073d5862d6ecaf",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the three strict comparisons on the full positive ray and makes the two denominator conditions in the nested reciprocal explicit as pointwise conclusions.",
+      "credit": "Mansour Mahmoud and Cristinel Mortici posed the question in Section 4 of their 2026 paper. TrureTuring supplied a full formal proof at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 in D5.S3.Analytic.WallisRemainder.Result.result.",
+      "motivation": "The three normalized remainders describe the errors of the Wallis-type Gamma-ratio approximations in Eqs. (17), (19), and (21). Strict monotonicity determines the direction in which each error changes over positive real arguments.",
+      "statement": "For a positive real number $x$, let $\\Gamma$ denote Euler’s Gamma function and set\n\n$$L(x)=\\ln\\!\\left(\\frac{\\sqrt{x}\\,\\Gamma(x+\\tfrac12)}{\\Gamma(x+1)}\\right).$$\n\nDefine the three normalized remainders by\n\n$$\n\\begin{aligned}\n\\mu(x)&=-x^2-\\left(\\frac{3}{x}L(x)^{-1}+24\\right)^{-1},\\\\\n\\theta(x)&=\\frac{23040x^5}{31}\\left(\\frac{3x}{24x^2+1}+L(x)\\right),\\\\\n\\chi(x)&=\\frac{358400x^7}{257}\\left(\\frac{120x^2+31}{96x(10x^2+3)}+L(x)\\right).\n\\end{aligned}\n$$\n\nAre $\\mu$ and $\\chi$ strictly increasing and $\\theta$ strictly decreasing on $(0,\\infty)$? For every pair $0<x<y$, do we have\n\n$$\\mu(x)<\\mu(y),\\qquad \\theta(x)>\\theta(y),\\qquad \\chi(x)<\\chi(y)?$$\n\nThe reciprocals in $\\mu$ require $L(x)\\ne 0$ and $\\frac{3}{x}L(x)^{-1}+24\\ne 0$ at every $x>0$. The Lean target includes both nonvanishing conditions as conclusions.",
+      "title": "Strict monotonicity of the Wallis gamma-ratio remainders (Mahmoud–Mortici §4)"
+    },
+    "zh": {
+      "contribution": "Lean 命题覆盖整个正实数域上的三个严格比较，并把 μ 的两次取倒数所需的非零条件明列为逐点结论。",
+      "credit": "Mansour Mahmoud 与 Cristinel Mortici 在 2026 年论文第 4 节提出原问题。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 D5.S3.Analytic.WallisRemainder.Result.result 给出完整形式化证明。",
+      "motivation": "三个归一化余项描述了论文式 (17)、(19)、(21) 中 Wallis 型 Gamma 比值近似的误差。严格单调性确定了各余项在正实数域上的变化方向。",
+      "statement": "设 $x$ 为正实数，$\\Gamma$ 为欧拉 Gamma 函数。令\n\n$$L(x)=\\ln\\!\\left(\\frac{\\sqrt{x}\\,\\Gamma(x+\\tfrac12)}{\\Gamma(x+1)}\\right).$$\n\n定义三个归一化余项如下。\n\n$$\n\\begin{aligned}\n\\mu(x)&=-x^2-\\left(\\frac{3}{x}L(x)^{-1}+24\\right)^{-1},\\\\\n\\theta(x)&=\\frac{23040x^5}{31}\\left(\\frac{3x}{24x^2+1}+L(x)\\right),\\\\\n\\chi(x)&=\\frac{358400x^7}{257}\\left(\\frac{120x^2+31}{96x(10x^2+3)}+L(x)\\right).\n\\end{aligned}\n$$\n\n在 $(0,\\infty)$ 上，$\\mu$ 和 $\\chi$ 是否严格递增，而 $\\theta$ 是否严格递减？也就是说，任意一对 $0<x<y$ 是否都满足下列三个不等式？\n\n$$\\mu(x)<\\mu(y),\\qquad \\theta(x)>\\theta(y),\\qquad \\chi(x)<\\chi(y).$$\n\n$\\mu$ 中的两次取倒数要求对每个 $x>0$ 都有 $L(x)\\ne 0$ 和 $\\frac{3}{x}L(x)^{-1}+24\\ne 0$。Lean 目标把这两个非零条件也列为结论。",
+      "title": "Wallis 型 Gamma 比值余项的严格单调性（Mahmoud–Mortici 第 4 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131935-EFF4-mahmoud-mortici-wallis-remainder-monotonicity",
+  "review_scope": {
+    "boundary_cases": "The open ray Set.Ioi 0 excludes zero and negative inputs. A comparison requires a strictly ordered pair, so equality of inputs is outside its premise.",
+    "correspondence": {
+      "conclusion": "The conjunction covers both pointwise reciprocal nonvanishing assertions and the strict increasing, decreasing and increasing directions for μ, θ and χ respectively.",
+      "correspondence": "Membership in Set.Ioi 0 is exactly 0 < x. StrictMonoOn and StrictAntiOn quantify over every strictly ordered pair in that set and produce the comparisons printed in the manuscript.",
+      "definitions": "The manuscript abbreviates the common natural logarithm as L(x). Its three formulas retain the source’s parentheses, powers, normalization constants and signs, with the same definitions in the frozen Lean file.",
+      "hypotheses": "The only domain condition is positivity of the real arguments. The formulas impose no integrality or auxiliary representation assumption.",
+      "reviewer": "site-review-OH1msLtdMgaiC2pL8FafpSGKOrJXU-H-cpxC5IPXJKE",
+      "scope": "The statement encompasses all three independently answerable directions in the one compound Section 4 question. The added explicit well-definedness follows from Eqs. (10) and (14) in the same paper.",
+      "source_statement": "Section 4, page 9, asks whether μ and χ strictly increase and θ strictly decreases for all x > 0. Section 5, page 10, restates the same question."
+    },
+    "dependencies": "The frozen target imports Mathlib for the real functions and order predicates. The paper’s Eqs. (10) and (14) justify the reciprocal conditions, and the fixed upstream Result.result proves the entire conjunction.",
+    "domains": "Every argument ranges over the positive real ray. For a comparison, x and y are real with 0 < x < y.",
+    "nonvacuity": "A pointwise premise holds at x = 1 and the ordered-pair premise holds at x = 1, y = 2, so each group of obligations has admissible inputs.",
+    "preparer": "site-publication-d03e647077db72b67617e82fac073d5862d6ecaf",
+    "reviewer": "site-review-OH1msLtdMgaiC2pL8FafpSGKOrJXU-H-cpxC5IPXJKE",
+    "source_sha256": "51b548a3575fdd0531df9264613e873053d636fccce9f3f47610fca163f0805d",
+    "target_digest": "e485ab88168203712820993d857a3cf96399b7817261f1ad58ff21569b8ad67a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mansour Mahmoud",
+      "Cristinel Mortici"
+    ],
+    "locator": "§4, “Open Question”, article p. 9 (PDF p. 9), the displayed definitions and the sentence “satisfy the property that μ(x) and χ(x) are strictly increasing, while θ(x) is strictly decreasing for all x > 0?”",
+    "path": "README.md",
+    "prior_credit": "TrureTuring gives a complete Lean proof at commit 1161e97e2525bf5f234321685d4420c8c52f30a4, in D5.S3.Analytic.WallisRemainder.Result.result. It establishes all three strict monotonicity assertions and both reciprocal nonvanishing conditions for positive real arguments.",
+    "revision": "d03e647077db72b67617e82fac073d5862d6ecaf",
+    "sha256": "51b548a3575fdd0531df9264613e873053d636fccce9f3f47610fca163f0805d"
+  },
+  "source_digest": "51b548a3575fdd0531df9264613e873053d636fccce9f3f47610fca163f0805d",
+  "sources": {
+    "README.md": {
+      "sha256": "51b548a3575fdd0531df9264613e873053d636fccce9f3f47610fca163f0805d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def wallisRemainderB (x : ℝ) : ℝ :=\n  Real.sqrt x * Real.Gamma (x + 1/2) / Real.Gamma (x + 1)\n\nnoncomputable def wallisRemainderMu (x : ℝ) : ℝ :=\n  -x ^ 2 - ((3 / x) * (Real.log (wallisRemainderB x))⁻¹ + 24)⁻¹\n\nnoncomputable def wallisRemainderTheta (x : ℝ) : ℝ :=\n  23040 * x ^ 5 / 31 * (3 * x / (24 * x ^ 2 + 1) + Real.log (wallisRemainderB x))\n\nnoncomputable def wallisRemainderChi (x : ℝ) : ℝ :=\n  358400 * x ^ 7 / 257 *\n    ((120 * x ^ 2 + 31) / (96 * x * (10 * x ^ 2 + 3)) + Real.log (wallisRemainderB x))\n\ndef wishpool_target_prop : Prop :=\n  (∀ x : ℝ, 0 < x → Real.log (wallisRemainderB x) ≠ 0 ∧\n    (3 / x) * (Real.log (wallisRemainderB x))⁻¹ + 24 ≠ 0) ∧\n  StrictMonoOn wallisRemainderMu (Set.Ioi 0) ∧ StrictAntiOn wallisRemainderTheta (Set.Ioi 0) ∧\n    StrictMonoOn wallisRemainderChi (Set.Ioi 0)\n",
+    "state": "preparing",
+    "target_digest": "e485ab88168203712820993d857a3cf96399b7817261f1ad58ff21569b8ad67a"
+  },
+  "target_id": "proposition"
+}

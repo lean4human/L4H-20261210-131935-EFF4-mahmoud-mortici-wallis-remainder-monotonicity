@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The correspondence is asserted on x > 0, where the denominator Gamma(x + 1) is positive and the logarithm of the quotient is defined.",
+      "clause": "wallis-log-ratio",
+      "conclusion": "The shared logarithm in the three displayed remainders is exactly Real.log applied to wallisRemainderB in the target.",
+      "definitions": "The ratio B(x) is the product of sqrt(x) and Euler Gamma at x + 1/2 divided by Euler Gamma at x + 1. The manuscript names the natural logarithm of this ratio L(x).",
+      "dependencies": "The quotient is the rescaled Wallis ratio from Section 1, Eq. (1), repeated inside the logarithm in all three Section 4 definitions.",
+      "hypotheses": "For x > 0 both Gamma arguments and the square-root input are positive. Euler Gamma is positive on positive reals, so the quotient is positive.",
+      "nonvacuity": "For example x = 1 gives positive arguments 3/2 and 2 for the Gamma function and a positive logarithm argument.",
+      "quantifiers": "The shared ratio is evaluated at each positive real argument in Section 4 and in every conjunct of the target.",
+      "scope_and_credit": "L is a shorthand for the expression written three times by Mahmoud and Mortici. The frozen Lean definitions use Mathlib’s real square root, Gamma and logarithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication starts at 0 < x. At x = 0 and at negative inputs the target makes no pointwise assertion.",
+      "clause": "mu-log-nonzero",
+      "conclusion": "Eq. (14) implies L(x) < −3x/(24x²+1) < 0. This gives the first nonvanishing conclusion for every positive x.",
+      "definitions": "L(x) is the logarithm of the Gamma quotient in the Wallis remainder definitions. It is the argument of the inner inverse in μ.",
+      "dependencies": "Lemma 2.2 and Eq. (14) on page 5 give the strict upper bound on the positive Gamma quotient. Taking real logarithms preserves the strict inequality.",
+      "hypotheses": "The only domain condition is positivity of the real arguments. The formulas impose no integrality or auxiliary representation assumption.",
+      "nonvacuity": "The positive input x = 1 is admissible. The assertion applies to every positive real x without a separate witness condition.",
+      "quantifiers": "The universal binder is over real x. Its implication requires 0 < x and returns both nonvanishing conditions for that same x.",
+      "scope_and_credit": "Section 4 writes the inner inverse implicitly in its formula for μ. The frozen target states its nonvanishing explicitly, following the paper’s own strict upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication starts at 0 < x. At x = 0 and at negative inputs the target makes no pointwise assertion.",
+      "clause": "mu-bracket-nonzero",
+      "conclusion": "Eq. (10) gives L(x) > −1/(8x) and Eq. (14) gives L(x) < 0. Thus 3/x+24L(x)>0, and dividing by L(x)<0 makes the full bracket strictly negative.",
+      "definitions": "The outer inverse is applied to the whole bracket (3/x)L(x)⁻¹+24. Lean’s parenthesized inverse has exactly this argument.",
+      "dependencies": "After taking logarithms in Eq. (10), use 120x²+31 < 120x²+36 and 96x(10x²+3)>0 to obtain L(x)>−1/(8x). Eq. (14) supplies the other strict bound.",
+      "hypotheses": "The premise is x > 0. The first inequality L(x) < 0 supplies a legitimate reciprocal for the bracket.",
+      "nonvacuity": "The positive input x = 1 is admissible. The assertion applies to every positive real x without a separate witness condition.",
+      "quantifiers": "The universal binder is over real x. Its implication requires 0 < x and returns both nonvanishing conditions for that same x.",
+      "scope_and_credit": "The outer reciprocal occurs in the Section 4 formula for μ. Its explicit well-definedness is a consequence of the authors’ Eqs. (10) and (14) and is also in the fixed upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open ray Set.Ioi 0 excludes zero and negative inputs. A comparison requires a strictly ordered pair, so equality of inputs is outside its premise.",
+      "clause": "mu-increasing",
+      "conclusion": "For each positive pair x < y the requested inequality is μ(x) < μ(y). StrictMonoOn on the open positive ray expresses this order directly.",
+      "definitions": "The formula is −x squared minus the inverse of the entire sum of (3/x) times the inverse of L(x) and 24. Lean places both inverse operations exactly at those expressions.",
+      "dependencies": "The μ expression is defined on the entire domain by the two reciprocal nonvanishing conclusions. Section 4 gives its formula and Theorem 2.1 gives continuity and bounds.",
+      "hypotheses": "The only domain condition is positivity of the real arguments. The formulas impose no integrality or auxiliary representation assumption.",
+      "nonvacuity": "The pair x = 1, y = 2 belongs to Set.Ioi 0 and satisfies x < y, so the comparison has admissible inputs.",
+      "quantifiers": "Every argument ranges over the positive real ray. For a comparison, x and y are real with 0 < x < y.",
+      "scope_and_credit": "Mahmoud and Mortici pose the strict direction in Section 4 on page 9. TrureTuring proves the whole conjunction at Result.result in the pinned commit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open ray Set.Ioi 0 excludes zero and negative inputs. A comparison requires a strictly ordered pair, so equality of inputs is outside its premise.",
+      "clause": "theta-decreasing",
+      "conclusion": "For each positive pair x < y the requested inequality is θ(y) < θ(x), written θ(x) > θ(y) in the manuscript. StrictAntiOn expresses this reversal.",
+      "definitions": "Both expressions multiply 23040 x to the fifth power divided by 31 by the sum of 3x divided by 24x squared plus 1 and the natural logarithm L(x).",
+      "dependencies": "The rational denominator 24x²+1 is positive and 31 is nonzero. Section 4 sets the formula and direction, while Theorem 2.2 gives continuity and bounds.",
+      "hypotheses": "The only domain condition is positivity of the real arguments. The formulas impose no integrality or auxiliary representation assumption.",
+      "nonvacuity": "The pair x = 1, y = 2 belongs to Set.Ioi 0 and satisfies x < y, so the comparison has admissible inputs.",
+      "quantifiers": "Every argument ranges over the positive real ray. For a comparison, x and y are real with 0 < x < y.",
+      "scope_and_credit": "Mahmoud and Mortici pose the strict direction in Section 4 on page 9. TrureTuring proves the whole conjunction at Result.result in the pinned commit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open ray Set.Ioi 0 excludes zero and negative inputs. A comparison requires a strictly ordered pair, so equality of inputs is outside its premise.",
+      "clause": "chi-increasing",
+      "conclusion": "For each positive pair x < y the requested inequality is χ(x) < χ(y). The final StrictMonoOn conjunct states this strict order on Set.Ioi 0.",
+      "definitions": "Both expressions multiply 358400 x to the seventh power divided by 257 by the sum of L(x) and the fraction with numerator 120x squared plus 31 and denominator 96x times (10x squared plus 3).",
+      "dependencies": "The denominator 96x(10x²+3) is positive for x > 0 and 257 is nonzero. Section 4 gives the formula and direction, and Theorem 2.3 supplies continuity and bounds.",
+      "hypotheses": "The only domain condition is positivity of the real arguments. The formulas impose no integrality or auxiliary representation assumption.",
+      "nonvacuity": "The pair x = 1, y = 2 belongs to Set.Ioi 0 and satisfies x < y, so the comparison has admissible inputs.",
+      "quantifiers": "Every argument ranges over the positive real ray. For a comparison, x and y are real with 0 < x < y.",
+      "scope_and_credit": "Mahmoud and Mortici pose the strict direction in Section 4 on page 9. TrureTuring proves the whole conjunction at Result.result in the pinned commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fbe44a205595606173a176eb2a6ce4c72fcf74ced926b9a5fc690e2264fe3741",
+  "repository": "lean4human/L4H-20261210-131935-EFF4-mahmoud-mortici-wallis-remainder-monotonicity",
+  "reviewer_operation": "site-review-OH1msLtdMgaiC2pL8FafpSGKOrJXU-H-cpxC5IPXJKE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The published paper’s sole question group is in Section 4 on page 9. The abstract and Section 1 announce it, and Section 5 restates it. Its displayed formulas and closing sentence determine all three strict directions on the positive reals. Theorems 2.1–2.3 give continuity and bounds. Eqs. (10) and (14) supply the two reciprocal conditions implicit in the formula for μ. The frozen manuscript and Lean target account for the common logarithm, each remainder definition, both nonvanishing conclusions and all three comparisons.",
+  "source_digest": "51b548a3575fdd0531df9264613e873053d636fccce9f3f47610fca163f0805d",
+  "target_id": "proposition"
+}
